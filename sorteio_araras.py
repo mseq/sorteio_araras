@@ -5,26 +5,24 @@ import tabulate
 from datetime import datetime, timedelta
 
 ### Global Variables ###########################################################
-ANO = 2025
+ANO = 2026
 FERIADOS = {
     "feriados_nacionais": [
-        # { "data_inicio": "2025-01-01", "data_fim": "2025-01-01", "nome": "Confraternização Universal", "familia": "Maria" },
-        { "data_inicio": "2025-03-03", "data_fim": "2025-03-04", "nome": "Carnaval", "familia": "Carlos" },
-        { "data_inicio": "2025-04-18", "data_fim": "2025-04-21", "nome": "Paixão de Cristo / Tiradentes", "familia": "Maria" },
-        # { "data_inicio": "2025-04-21", "data_fim": "2025-04-21", "nome": "Tiradentes" },
-        { "data_inicio": "2025-05-01", "data_fim": "2025-05-01", "nome": "Dia do Trabalho" },
-        { "data_inicio": "2025-06-19", "data_fim": "2025-06-19", "nome": "Corpus Christi", "familia": "Suely" },
-        # { "data_inicio": "2025-09-07", "data_fim": "2025-09-07", "nome": "Independência do Brasil" }, # Domingo
-        # { "data_inicio": "2025-10-12", "data_fim": "2025-10-12", "nome": "Nossa Senhora Aparecida" }, # Domingo
-        # { "data_inicio": "2025-11-02", "data_fim": "2025-11-02", "nome": "Finados" }, # Domingo
-        # { "data_inicio": "2025-11-15", "data_fim": "2025-11-15", "nome": "Proclamação da República" }, # Sábado
-        { "data_inicio": "2025-11-20", "data_fim": "2025-11-20", "nome": "Dia Nacional de Zumbi e da Consciência Negra" },
-        { "data_inicio": "2025-12-25", "data_fim": "2025-12-25", "nome": "Natal" },
-        { "data_inicio": "2025-12-31", "data_fim": "2026-01-01", "nome": "Ano Novo", "familia": "Madalena" }
+        { "data_inicio": "2026-02-16", "data_fim": "2026-02-18", "nome": "Carnaval", "familia": "Suely" },
+        { "data_inicio": "2026-04-03", "data_fim": "2026-04-05", "nome": "Semana Santa", "familia": "Carlos" },
+        { "data_inicio": "2026-04-21", "data_fim": "2026-04-21", "nome": "Tiradentes", "familia": "Maria" },
+        { "data_inicio": "2026-05-01", "data_fim": "2026-05-01", "nome": "Dia do Trabalho" },
+        { "data_inicio": "2026-09-07", "data_fim": "2026-09-07", "nome": "Independência do Brasil" },
+        { "data_inicio": "2026-10-12", "data_fim": "2026-10-12", "nome": "Nossa Senhora Aparecida" },
+        { "data_inicio": "2026-11-02", "data_fim": "2026-11-02", "nome": "Finados", "familia": "Madalena" }, 
+        # { "data_inicio": "2026-11-15", "data_fim": "2026-11-15", "nome": "Proclamação da República" }, # Domingo
+        { "data_inicio": "2026-11-20", "data_fim": "2026-11-20", "nome": "Dia Nacional de Zumbi e da Consciência Negra" },
+        { "data_inicio": "2026-12-24", "data_fim": "2026-12-25", "nome": "Natal" },
+        { "data_inicio": "2026-12-31", "data_fim": "2027-01-01", "nome": "Ano Novo", "familia": "Carlos" }
     ],
     "feriados_regionais": [
-        { "data_inicio": "2025-01-20", "data_fim": "2025-01-20", "nome": "Dia de São Sebastião" },
-        { "data_inicio": "2025-04-23", "data_fim": "2025-04-23", "nome": "Dia de São Jorge" }        
+        { "data_inicio": "2026-01-20", "data_fim": "2026-01-20", "nome": "Dia de São Sebastião" },
+        { "data_inicio": "2026-04-23", "data_fim": "2026-04-23", "nome": "Dia de São Jorge" }        
     ]
 }
 FAMILIAS = [
