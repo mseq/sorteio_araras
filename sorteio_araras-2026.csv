@@ -1,0 +1,54 @@
+feriado,nome_feriado,dia_da_semana_inicio,dia_da_semana_fim,familia,fim_de_semana,semana_ano
+False,,,,Carlos,2026-01-03,00
+False,,,,Suely,2026-01-10,01
+True,Dia de São Sebastião,Tuesday,Tuesday,Suely,2026-01-17,02
+False,,,,Maria,2026-01-24,03
+False,,,,Madalena,2026-01-31,04
+False,,,,Maria,2026-02-07,05
+True,Carnaval,Monday,Wednesday,Suely,2026-02-14,06
+False,,,,Madalena,2026-02-21,07
+False,,,,Carlos,2026-02-28,08
+False,,,,Suely,2026-03-07,09
+False,,,,Madalena,2026-03-14,10
+False,,,,Maria,2026-03-21,11
+False,,,,Suely,2026-03-28,12
+True,Semana Santa,Friday,Sunday,Carlos,2026-04-04,13
+False,,,,Carlos,2026-04-11,14
+True,Tiradentes,Tuesday,Tuesday,Maria,2026-04-18,15
+True,Dia de São Jorge,Thursday,Thursday,Madalena,2026-04-25,16
+True,Dia do Trabalho,Friday,Friday,Maria,2026-05-02,17
+False,,,,Suely,2026-05-09,18
+False,,,,Madalena,2026-05-16,19
+False,,,,Carlos,2026-05-23,20
+False,,,,Maria,2026-05-30,21
+False,,,,Suely,2026-06-06,22
+False,,,,Madalena,2026-06-13,23
+False,,,,Carlos,2026-06-20,24
+False,,,,Maria,2026-06-27,25
+False,,,,Suely,2026-07-04,26
+False,,,,Carlos,2026-07-11,27
+False,,,,Maria,2026-07-18,28
+False,,,,Madalena,2026-07-25,29
+False,,,,Maria,2026-08-01,30
+False,,,,Suely,2026-08-08,31
+False,,,,Madalena,2026-08-15,32
+False,,,,Carlos,2026-08-22,33
+False,,,,Maria,2026-08-29,34
+True,Independência do Brasil,Monday,Monday,Carlos,2026-09-05,35
+False,,,,Madalena,2026-09-12,36
+False,,,,Suely,2026-09-19,37
+False,,,,Carlos,2026-09-26,38
+False,,,,Madalena,2026-10-03,39
+True,Nossa Senhora Aparecida,Monday,Monday,Suely,2026-10-10,40
+False,,,,Carlos,2026-10-17,41
+False,,,,Maria,2026-10-24,42
+True,Finados,Monday,Monday,Madalena,2026-10-31,43
+False,,,,Suely,2026-11-07,44
+False,,,,Suely,2026-11-14,45
+True,Dia Nacional de Zumbi e da Consciência Negra,Friday,Friday,Madalena,2026-11-21,46
+False,,,,Carlos,2026-11-28,47
+False,,,,Maria,2026-12-05,48
+False,,,,Madalena,2026-12-12,49
+False,,,,Suely,2026-12-19,50
+True,Natal,Thursday,Friday,Maria,2026-12-26,51
+True,Ano Novo,Thursday,Friday,Carlos,2027-01-02,00
