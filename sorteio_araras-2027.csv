@@ -1,0 +1,55 @@
+feriado,nome_feriado,dia_da_semana_inicio,dia_da_semana_fim,familia,fim_de_semana,semana_ano
+FALSE,,,,Suely,02-01-27,0
+FALSE,,,,Maria,09-01-27,1
+FALSE,,,,Madalena,16-01-27,2
+FALSE,,,,Carlos,23-01-27,3
+FALSE,,,,Suely,30-01-27,4
+TRUE,Carnaval,Monday,Wednesday,Madalena,06-02-27,5
+FALSE,,,,Maria,13-02-27,6
+FALSE,,,,Carlos,20-02-27,7
+FALSE,,,,Madalena,27-02-27,8
+FALSE,,,,Maria,06-03-27,9
+FALSE,,,,Madalena,13-03-27,10
+FALSE,,,,Carlos,20-03-27,11
+TRUE,Semana Santa,Friday,Sunday,Suely,27-03-27,12
+FALSE,,,,Maria,03-04-27,13
+FALSE,,,,Suely,10-04-27,14
+FALSE,,,,Madalena,17-04-27,15
+TRUE,Tiradentes,Wednesday,Wednesday,Carlos,24-04-27,16
+TRUE,Dia de São Jorge,Friday,Friday,Carlos,24-04-27,16
+FALSE,,,,Suely,01-05-27,17
+FALSE,,,,Maria,08-05-27,18
+FALSE,,,,Carlos,15-05-27,19
+FALSE,,,,Madalena,22-05-27,20
+TRUE,Corpus Christi,Thursday,Thursday,Suely,29-05-27,21
+FALSE,,,,Maria,05-06-27,22
+FALSE,,,,Suely,12-06-27,23
+FALSE,,,,Carlos,19-06-27,24
+FALSE,,,,Maria,26-06-27,25
+FALSE,,,,Carlos,03-07-27,26
+FALSE,,,,Suely,10-07-27,27
+FALSE,,,,Madalena,17-07-27,28
+FALSE,,,,Carlos,24-07-27,29
+FALSE,,,,Suely,31-07-27,30
+FALSE,,,,Maria,07-08-27,31
+FALSE,,,,Madalena,14-08-27,32
+FALSE,,,,Suely,21-08-27,33
+FALSE,,,,Maria,28-08-27,34
+TRUE,Independência do Brasil,Tuesday,Tuesday,Madalena,04-09-27,35
+FALSE,,,,Carlos,11-09-27,36
+FALSE,,,,Madalena,18-09-27,37
+FALSE,,,,Maria,25-09-27,38
+FALSE,,,,Carlos,02-10-27,39
+TRUE,Nossa Senhora Aparecida,Tuesday,Tuesday,Maria,09-10-27,40
+FALSE,,,,Madalena,16-10-27,41
+FALSE,,,,Suely,23-10-27,42
+TRUE,Finados,Tuesday,Tuesday,Maria,30-10-27,43
+FALSE,,,,Madalena,06-11-27,44
+TRUE,Proclamação da República,Monday,Monday,Carlos,13-11-27,45
+FALSE,,,,Maria,20-11-27,46
+FALSE,,,,Carlos,27-11-27,47
+FALSE,,,,Suely,04-12-27,48
+FALSE,,,,Carlos,11-12-27,49
+FALSE,,,,Maria,18-12-27,50
+FALSE,,,,Madalena,25-12-27,51
+TRUE,Ano Novo,Friday,Saturday,Suely,01-01-28,0

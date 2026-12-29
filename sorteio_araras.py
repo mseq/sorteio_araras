@@ -5,24 +5,25 @@ import tabulate
 from datetime import datetime, timedelta
 
 ### Global Variables ###########################################################
-ANO = 2026
+ANO = 2027
 FERIADOS = {
     "feriados_nacionais": [
-        { "data_inicio": "2026-02-16", "data_fim": "2026-02-18", "nome": "Carnaval", "familia": "Suely" },
-        { "data_inicio": "2026-04-03", "data_fim": "2026-04-05", "nome": "Semana Santa", "familia": "Carlos" },
-        { "data_inicio": "2026-04-21", "data_fim": "2026-04-21", "nome": "Tiradentes", "familia": "Maria" },
-        { "data_inicio": "2026-05-01", "data_fim": "2026-05-01", "nome": "Dia do Trabalho" },
-        { "data_inicio": "2026-09-07", "data_fim": "2026-09-07", "nome": "Independência do Brasil" },
-        { "data_inicio": "2026-10-12", "data_fim": "2026-10-12", "nome": "Nossa Senhora Aparecida" },
-        { "data_inicio": "2026-11-02", "data_fim": "2026-11-02", "nome": "Finados", "familia": "Madalena" }, 
-        # { "data_inicio": "2026-11-15", "data_fim": "2026-11-15", "nome": "Proclamação da República" }, # Domingo
-        { "data_inicio": "2026-11-20", "data_fim": "2026-11-20", "nome": "Dia Nacional de Zumbi e da Consciência Negra" },
-        { "data_inicio": "2026-12-24", "data_fim": "2026-12-25", "nome": "Natal" },
-        { "data_inicio": "2026-12-31", "data_fim": "2027-01-01", "nome": "Ano Novo", "familia": "Carlos" }
+        # { "data_inicio": "2027-01-01", "data_fim": "2027-01-01", "nome": "Confraternização Universal", "familia": "" },
+        { "data_inicio": "2027-02-08", "data_fim": "2027-02-10", "nome": "Carnaval", "familia": "Madalena" },
+        { "data_inicio": "2027-03-26", "data_fim": "2027-03-28", "nome": "Semana Santa", "familia": "Suely" },
+        { "data_inicio": "2027-04-21", "data_fim": "2027-04-21", "nome": "Tiradentes", "familia": "Carlos" },
+        # { "data_inicio": "2027-05-01", "data_fim": "2027-05-01", "nome": "Dia do Trabalho", "familia": "" }, # Sábado, sem combinação com outro feriado
+        { "data_inicio": "2027-09-07", "data_fim": "2027-09-07", "nome": "Independência do Brasil", "familia": "" },
+        { "data_inicio": "2027-10-12", "data_fim": "2027-10-12", "nome": "Nossa Senhora Aparecida", "familia": "" },
+        { "data_inicio": "2027-11-02", "data_fim": "2027-11-02", "nome": "Finados", "familia": "Maria" },
+        { "data_inicio": "2027-11-15", "data_fim": "2027-11-15", "nome": "Proclamação da República", "familia": "" },
+        # { "data_inicio": "2027-11-20", "data_fim": "2027-11-20", "nome": "Dia Nacional de Zumbi e da Consciência Negra", "familia": "" }, # Sábado, sem combinação com outro feriado
+        # { "data_inicio": "2027-12-24", "data_fim": "2027-12-25", "nome": "Natal", "familia": "" }, # Sábado, sem combinação com outro feriado
+        { "data_inicio": "2027-12-31", "data_fim": "2028-01-01", "nome": "Ano Novo", "familia": "Suely" }
     ],
     "feriados_regionais": [
-        { "data_inicio": "2026-01-20", "data_fim": "2026-01-20", "nome": "Dia de São Sebastião" },
-        { "data_inicio": "2026-04-23", "data_fim": "2026-04-23", "nome": "Dia de São Jorge" }        
+        { "data_inicio": "2027-04-23", "data_fim": "2027-04-23", "nome": "Dia de São Jorge", "familia": "Carlos" },
+        { "data_inicio": "2027-05-27", "data_fim": "2027-05-27", "nome": "Corpus Christi", "familia": "" }
     ]
 }
 FAMILIAS = [
@@ -105,6 +106,61 @@ def get_fds_mais_proximo(feriado):
     return dt_fds
 
 
+def sortear_fins_de_semana(list_feriados_fds, max_tentativas=10000):
+    """Sorteia os sábados livres do ano. Garante que a mesma família não caia em
+    fins de semana consecutivos (inclusive em relação aos fins de semana de feriados)
+    e que a diferença de fins de semana entre as famílias seja de no máximo 1."""
+    fmt = "%Y-%m-%d"
+    fds_travados = {x["fim_de_semana"]: x["familia"] for x in list_feriados_fds}
+    sabados = []
+    day = datetime.strptime(f"{ANO}-01-01", fmt)
+    while day <= datetime.strptime(f"{ANO}-12-31", fmt):
+        if day.weekday() == 5:
+            sabados.append(day)
+        day += timedelta(days=1)
+    for _ in range(max_tentativas):
+        resultado = []
+        last_familia = None
+        list_familias = FAMILIAS.copy()
+        for day in sabados:
+            chave = day.strftime(fmt)
+            if chave in fds_travados:
+                last_familia = fds_travados[chave]
+                continue
+            if len(list_familias) == 0:
+                list_familias = FAMILIAS.copy()
+            proxima_travada = fds_travados.get((day + timedelta(days=7)).strftime(fmt))
+            proibidas = {last_familia, proxima_travada}
+            candidatas = [f for f in list_familias if f not in proibidas] or [f for f in FAMILIAS if f not in proibidas]
+            familia = random.choice(candidatas)
+            if familia in list_familias:
+                list_familias.remove(familia)
+            last_familia = familia
+            resultado.append(
+                {
+                    "feriado": False,
+                    "nome_feriado": None,
+                    "dia_da_semana_inicio": None,
+                    "dia_da_semana_fim": None,
+                    "familia": familia,
+                    "fim_de_semana": chave,
+                    "semana_ano": day.strftime("%W")
+                }
+            )
+        if sorteio_valido(list_feriados_fds + resultado):
+            return resultado
+    raise Exception("Não foi possível gerar um sorteio válido")
+
+def sorteio_valido(list_fds):
+    fds_por_data = {x["fim_de_semana"]: x["familia"] for x in list_fds}
+    datas = sorted(fds_por_data)
+    for anterior, atual in zip(datas, datas[1:]):
+        dias = (datetime.strptime(atual, "%Y-%m-%d") - datetime.strptime(anterior, "%Y-%m-%d")).days
+        if dias == 7 and fds_por_data[anterior] == fds_por_data[atual]:
+            return False
+    qtd = [sum(1 for x in list_fds if x["familia"] == f) for f in FAMILIAS]
+    return max(qtd) - min(qtd) <= 1
+
 ### Main ######################################################################
 
 def main():
@@ -121,7 +177,7 @@ def main():
 
     # Começamos pelos feriados, que já tem famílias associadas
     for feriado in list_feriados:
-        if "familia" in feriado:
+        if feriado.get("familia"):
             day = get_fds_mais_proximo(feriado)
             list_sorteio_fds.append(
                 {
@@ -135,22 +191,23 @@ def main():
                 }
             )
 
-    sorted_list = sorted(list_sorteio_fds, key=lambda x: x["fim_de_semana"])
-    df = pd.DataFrame(sorted_list)
+    if list_sorteio_fds:
+        sorted_list = sorted(list_sorteio_fds, key=lambda x: x["fim_de_semana"])
+        df = pd.DataFrame(sorted_list)
 
-    print("Feriados fixos:")
-    print(tabulate.tabulate(df, headers='keys', tablefmt='psql'))
+        print("Feriados fixos:")
+        print(tabulate.tabulate(df, headers='keys', tablefmt='psql'))
 
-    print("\nTotais:")
-    df_summary = df.groupby(["familia"]).size().reset_index(name="qtd_feriados")
-    print(tabulate.tabulate(df_summary, headers='keys', tablefmt='psql'))
-    print("\n")
+        print("\nTotais:")
+        df_summary = df.groupby(["familia"]).size().reset_index(name="qtd_feriados")
+        print(tabulate.tabulate(df_summary, headers='keys', tablefmt='psql'))
+        print("\n")
 
 
     # Começamos o sorteio sorteando os feriados, e então associado às famílias, travando os finsd e semana
     last_familia = None
     for feriado in list_feriados:
-        if "familia" in feriado:
+        if feriado.get("familia"):
             continue
 
         if len(list_familias) == 0:
@@ -191,47 +248,8 @@ def main():
     print(tabulate.tabulate(df_summary, headers='keys', tablefmt='psql'))
     print("\n")
 
-    last_familia = None
-    list_familias = FAMILIAS.copy()
-
-    # Percorremos todos os dias do ano ignorando os que não são sábado, e ignorando os que já foram sorteados, e sorteamos as famílias
-    day = datetime.strptime(f"{ANO}-01-01", "%Y-%m-%d")
-    while day <= datetime.strptime(f"{ANO}-12-31", "%Y-%m-%d"):
-        if day.weekday() != 5:
-            day += timedelta(days=1)
-            continue
-
-        if len(list_familias) == 0:
-            list_familias = FAMILIAS.copy()
-
-        familia = rand_familia(list_familias)
-        # Diminui a chance de sortear a mesma família em fins de semana consecutivos
-        if last_familia == familia:
-            familia = rand_familia(list_familias)
-        else:
-            last_familia = familia
-
-        if any([x["fim_de_semana"] == datetime.strftime(day, "%Y-%m-%d") for x in list_sorteio_fds]):
-            feriado_sorteado = [x for x in list_sorteio_fds if x["fim_de_semana"] == datetime.strftime(day, "%Y-%m-%d")][0]
-            last_familia = feriado_sorteado["familia"]
-            day += timedelta(days=1)
-            continue
-
-        list_familias.remove(familia)
-
-        list_sorteio_fds.append(
-            {
-                "feriado": False,
-                "nome_feriado": None,
-                "dia_da_semana_inicio": None,
-                "dia_da_semana_fim": None,
-                "familia": familia,
-                "fim_de_semana": datetime.strftime(day, "%Y-%m-%d"),
-                "semana_ano": datetime.strftime(day, "%W")
-            }
-        )
-
-        day += timedelta(days=1)
+    # Sorteia os fins de semana que não foram travados por feriados (nunca repete a família em sábados seguidos)
+    list_sorteio_fds.extend(sortear_fins_de_semana(list_sorteio_fds))
 
     # Por fim, mostramos no console o resultado do sorteio
     sorted_list = sorted(list_sorteio_fds, key=lambda x: x["fim_de_semana"])
